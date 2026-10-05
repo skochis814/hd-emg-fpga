@@ -83,18 +83,22 @@ I will change direction if a microcontroller can comfortably satisfy the real-ti
 
 ### 1. Jiang et al., 2021 - "Open Access Dataset, Toolbox and Benchmark Processing Results of High-Density Surface Electromyogram Recordings"
 **What it does:** Provides the Hyser dataset and methods for hand-gesture pattern recognition.
+
 **What it leaves open:** How high-channel-count processing and classification can be implemented on an FPGA hardware architecture.
 
 ### 2. Zhang et al., 2012 - "Implementing an FPGA System for Real-Time Intent Recognition for Prosthetic Legs"
 **What it does:** Implements a real-time prosthetic intent-recognition system on FPGA and demonstrates substantial processing-speed improvements compared to a software implementation.
+
 **What it leaves open:** If scaling the EMG channel-count significantly provides similar processing benefits.
 
 ### 3. Parajuli et al., 2019 - "Real-Time EMG Based Pattern Recognition Control for Hand Prostheses: A Review on Existing Methods, Challenges and Future Implementation"
 **What it does:** Reviews EMG pattern-recognition methods for upper-limb prostheses, including feature extraction and classification.
+
 **What it leaves open:** Which processing architecture is most appropriate for real-time high channel-count classification.
 
 ### 4. Daley et al., 2012 - "High Density Electromyography Data of Normally Limbed and Transradial Amputee Subjects for Multifunction Prosthetic Control"
 **What it does:** Investigates how reducting the number of electrodes affects movement classification accuracy.
+
 **What it leaves open:** Whether processing a much larger number of channels provides enough classification benefit to justify additional hardware/computation.
 
 ## Harm
