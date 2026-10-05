@@ -50,10 +50,55 @@ FPGA TBD
 
 ## Two-Week Demo
 
-## Demo
-
 At the end of the sprint, I will demonstrate a Python program that loads labeled EMG recordings from the Hyser dataset, selects data from multiple hand gestures, and organizes the EMG data and corresponding gesture labels for classifier training.
 
 ## Assumptions and Risk
 
+### Assumptions
 
+1. The Hyser dataset provides suitbale data for developing movement intent classification system.
+2. Pre-recorded EMG data can be streamed or replayed to the FPGA at a sufficient rate to represent real-time EMG input.
+3. The high channel count creates enough demand that FPGA parallel processing substantially increases throughput compared to sequential implementation.
+
+### Riskiest Assumption
+
+The riskiest assumption is that the computational requirements of
+high-channel-count EMG processing are large enough for FPGA parallelism to provide a useful throughput advantage over a sequential implementation on a conventional processor. If this is not the case, the additional throuput provided by FPGA parallelism may offer little practical benefit. This would weaken one of the main motivation for implementing the processing architecture on an FPGA.
+
+### Risky Assumption Test
+
+Once the initial EMG processing and classification algorithm is defined, I will estimate the computational workload required to process all EMG channels in real time. I will compare this workload with the documented processing capabilities of a representative embedded microcontroller and estimate the amount of FPGA parallelism that would be required. This analysis will determine whether the need to complete all required EMG processing before new data arrives exceeds what a sequential processor can handle, making FPGA parallelism likely to provide a useful throughput advantage.
+
+### Pivot
+
+I will change direction if a microcontroller can comfortably satisfy the real-time processing requirements, in which case the FPGA architecture will be reevaluated based on potential advantages in processing latency, power efficiency, or other hardware advantages.
+
+## Evaluation and Baselines
+
+- **Processing Throughput:** Measure whether the FPGA can process the required EMG workload without falling behind the incoming data rate. FPGA throughput will be compared against the estimated throughput of a microcontroller.
+- **Classification Accuracy:** Measure the percentage of Hyser gesture samples that are classified correctly.
+- **FPGA Implementation Correctness:** Compare intermediate processing results from the FPGA against the Python reference implementation using identical EMG input data to verify that the hardware correctly implements the intended algorithm.
+
+## Related Works
+
+### 1. Jiang et al., 2021 - "Open Access Dataset, Toolbox and Benchmark Processing Results of High-Density Surface Electromyogram Recordings"
+**What it does:** Provides the Hyser dataset and methods for hand-gesture pattern recognition.
+**What it leaves open:** How high-channel-count processing and classification can be implemented on an FPGA hardware architecture.
+
+### 2. Zhang et al., 2012 - "Implementing an FPGA System for Real-Time Intent Recognition for Prosthetic Legs"
+**What it does:** Implements a real-time prosthetic intent-recognition system on FPGA and demonstrates substantial processing-speed improvements compared to a software implementation.
+**What it leaves open:** If scaling the EMG channel-count significantly provides similar processing benefits.
+
+### 3. Parajuli et al., 2019 - "Real-Time EMG Based Pattern Recognition Control for Hand Prostheses: A Review on Existing Methods, Challenges and Future Implementation"
+**What it does:** Reviews EMG pattern-recognition methods for upper-limb prostheses, including feature extraction and classification.
+**What it leaves open:** Which processing architecture is most appropriate for real-time high channel-count classification.
+
+### 4. Daley et al., 2012 - "High Density Electromyography Data of Normally Limbed and Transradial Amputee Subjects for Multifunction Prosthetic Control"
+**What it does:** Investigates how reducting the number of electrodes affects movement classification accuracy.
+**What it leaves open:** Whether processing a much larger number of channels provides enough classification benefit to justify additional hardware/computation.
+
+## Harm
+
+- Incorrect movement classification could cause a prosthesis to perform an unintended movement, potentially creating a safety hazard for the user and their surroundings.
+- Delayed movement classifications could cause the prosthesis to respond too slowly to the user's intent, potentially making it unsafe to control.
+- Unreliable classification could cause the prosthesis to behave inconsistently, inhibiting the user's confidence to perform everyday tasks.
