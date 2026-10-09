@@ -7,8 +7,7 @@ __pycache__/
 *.pyc
 
 # EMG datasets
-data/raw/
-data/processed/
+data/
 
 # Jupyter Notebook temporary files
 .ipynb_checkpoints/
