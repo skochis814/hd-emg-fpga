@@ -38,6 +38,8 @@ As a transradial amputee using a powered prosthesis, I want my intended movement
 
 The project will use the Hyser high-density surface EMG dataset hosted by PhysioNet. The pattern-recognition portion will be used. This contains 256-channel HD-sEMG recordings of 34 hand gestures of 20 able-bodied subjects collected at 2048 Hz.
 
+This project will use the preprocessed Hyser EMG recordings and assume that signal conditioning is performed upstream of the FPGA, such as on a host CPU. This design choice isolates the high-channel-count feature extraction architecture, allowing FPGA resource utilization, throughput, and scalability to be evaluated independently of signal preprocessing.
+
 ## Hardware
 
 FPGA TBD

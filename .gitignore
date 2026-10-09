@@ -1,0 +1,17 @@
+
+# Python virtual environment
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# EMG datasets
+data/raw/
+data/processed/
+
+# Jupyter Notebook temporary files
+.ipynb_checkpoints/
+
+# VS Code local settings
+.vscode/
