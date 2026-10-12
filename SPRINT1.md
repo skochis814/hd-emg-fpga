@@ -61,6 +61,7 @@ At the end of the sprint, I will demonstrate a Python program that loads labeled
 1. The Hyser dataset provides suitbale data for developing movement intent classification system.
 2. Pre-recorded EMG data can be streamed or replayed to the FPGA at a sufficient rate to represent real-time EMG input.
 3. The high channel count creates enough demand that FPGA parallel processing substantially increases throughput compared to sequential implementation.
+4. High-channel count leads to a higher classification accuracy.
 
 ### Riskiest Assumption
 
@@ -99,9 +100,14 @@ I will change direction if a microcontroller can comfortably satisfy the real-ti
 **What it leaves open:** Which processing architecture is most appropriate for real-time high channel-count classification.
 
 ### 4. Daley et al., 2012 - "High Density Electromyography Data of Normally Limbed and Transradial Amputee Subjects for Multifunction Prosthetic Control"
-**What it does:** Investigates how reducting the number of electrodes affects movement classification accuracy.
+**What it does:** Demonstrates that selecting a smaller number of optimally positioned EMG electrodes can maintain movement classification accuracy, suggesting that processing every available channel may not be necessary.
 
-**What it leaves open:** Whether processing a much larger number of channels provides enough classification benefit to justify additional hardware/computation.
+**What it leaves open:** Whether FPGA-based processing of high-density EMG can offer computational advantages over conventional approaches, particularly when processing large numbers of channels.
+
+### 5. Simon et al., 2024 - "Implications of EMG Channel Count: Enhancing Pattern Recognition Online Prosthetic Testing"
+**What it does:** Demonstrates the increasing EMG channedl from 8 to 16 significantly improves classification accuracy and real-time prosthetic control performance.
+
+**What it leaves open:** Whether these benefits extend to substantially higher counts.
 
 ## Harm
 
