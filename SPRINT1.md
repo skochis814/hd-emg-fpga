@@ -2,41 +2,41 @@
 
 ## Mission
 
-For transradial amputees who need their powered prosthesis to reliably recognize intended hand movements, the high-channel-count EMG intent-recognition controller is a prosthetic control system that uses muscle activity from across the forearm to determine the user's intended movement. Unlike lower-channel-count EMG approaches, it processes high-density EMG data from many locations across the forearm to capture more detailed patterns of muscle activity.
+For prosthetic manufacturers seeking reliable hand-movement recognition without excessive hardware complexity, the FPGA-based EMG intent-recognition controller is a prosthetic control system designed to balance classification accuracy, processing performance, and hardware efficiency. Unlike controllers designed around a fixed number of EMG channels, it uses an evaluation of channel count, recognition accuracy, and hardware requirements to guide the design of an efficient intent-recognition system.
 
 ## Target User
 
-The primary target user is a transradial amputee using a powered upper-limb prosthesis.
+The primary target user is prosthetic manufacturers.
 
 ## User Stories
 
 ### User Story 1
 
-As a transradial amputee using a powered prosthesis, I want my muscle activity from across my forearm to be processed simultaneously, so that information from many muscle locations can contribute to recognizing my intended movement.
+As a prosthetic manufacturer, I want to minimize the hardware resources required for EMG processing, so that I can reduce controller complexity without sacrificing necessary classification accuracy.
 
-**Acceptance Criteria:** EMG data from all channels are processed, with no channels dropped because the architecture cannot keep up with incoming data.
+**Acceptance Criteria:** FPGA resource utilization (LUTs, registers, BRAM, DSPs) is measured across different channel counts and compared against classification accuracy.
 
 ### User Story 2
 
-As a transradial amputee using a powered prosthesis, I want my muscle activity to be processed continuously, so that my intended movement can be recognized while the prosthesis is operating.
+As a prosthetic manufacturer, I want to understand how EMG channel count affects movement-recognition accuracy, so that I can select an appropriate number of electrodes for my prosthetic controller.
 
-**Acceptance Criteria:** The system processes consecutive samples and continuously makes classifications while the input stream or processing operations never get interrupted. The architecture is able to sustain the sampling rate of the data.
+**Acceptance Criteria:** Classification accuracy is measured and compared across different EMG channel counts.
 
 ### User Story 3
 
-As a transradial amputee using a powered prosthesis, I want my muscle activity to be translated into a hand-movement classification, so that the prosthesis can determine which movement I intend to perform.
+As a prosthetic manufacturer, I want the EMG controller to process incoming muscle activity continuously, so that the prosthesis can recognize intended movements during operation.
 
-**Acceptance Criteria:** The classifier achieves a predefined target classification accuracy (will be specified later). EMG data not used in the training data accurately outputs the correct classification.
+**Acceptance Criteria:** The system sustains the required sampling rate without losing data. Processing throughput and latency are measured across different channel counts.
 
 ### User Story 4
 
-As a transradial amputee using a powered prosthesis, I want my intended movement to be recognized quickly, so that the prosthesis responds to changes in my movement intent without noticeable delay.
+As a transradial amputee using a powered prosthesis, I want my intended movement to be recognized quickly and accurately, so that the prosthesis responds to changes in my movement intent without noticeable delay.
 
-**Acceptance Criteria:** Recognition latency is measured from the availability of the required EMG input data to the production of a movement classification. The system will produce a classification within a predefined maximum latency (will be defined later).
+**Acceptance Criteria:** Classification accuracy and processing latency are measured against predefined targets. Meeting these targets in a physical prosthesis would require further validation.
 
 ## Dataset
 
-The project will use the Hyser high-density surface EMG dataset hosted by PhysioNet. The pattern-recognition portion will be used. This contains 256-channel HD-sEMG recordings of 34 hand gestures of 20 able-bodied subjects collected at 2048 Hz.
+The project will use the Hyser high-density surface EMG dataset hosted by PhysioNet. The pattern-recognition portion will be used. This contains 256-channel HD-sEMG recordings of 34 hand gestures of 20 able-bodied subjects collected at 2048 Hz. All 20 subjects completed 2 sessions where they performed 1 second durations of dynamic tasks.
 
 This project will use the preprocessed Hyser EMG recordings and assume that signal conditioning is performed upstream of the FPGA, such as on a host CPU. This design choice isolates the high-channel-count feature extraction architecture, allowing FPGA resource utilization, throughput, and scalability to be evaluated independently of signal preprocessing.
 
@@ -63,6 +63,8 @@ At the end of the sprint, I will demonstrate a Python program that loads labeled
 3. The high channel count creates enough demand that FPGA parallel processing substantially increases throughput compared to sequential implementation.
 4. High-channel count leads to a higher classification accuracy.
 
+**Note:** These have changed due to recent pivot in project goals.
+
 ### Riskiest Assumption
 
 The riskiest assumption is that the computational requirements of
@@ -78,9 +80,11 @@ I will change direction if a microcontroller can comfortably satisfy the real-ti
 
 ## Evaluation and Baselines
 
-- **Processing Throughput:** Measure whether the FPGA can process the required EMG workload without falling behind the incoming data rate. FPGA throughput will be compared against the estimated throughput of a microcontroller.
-- **Classification Accuracy:** Measure the percentage of Hyser gesture samples that are classified correctly.
-- **FPGA Implementation Correctness:** Compare intermediate processing results from the FPGA against the Python reference implementation using identical EMG input data to verify that the hardware correctly implements the intended algorithm.
+- **Classification Accuracy:** Measure and compare gesture-classification accuracy across different EMG channel counts.
+- **Hardware Resource Utilization:** Measure FPGA resource usage (LUTs, registers, BRAM, and DSPs) across different channel counts to determine the hardware cost of potentially increasing classification accuracy.
+- **Processing Performance:** Measure throughput and latency across different channel counts to evaluate whether the FPGA can sustain real-time EMG processing.
+- **FPGA Implementation Correctness:** Compare FPGA processing results against a software reference implementation using identical EMG inputs to verify correct hardware operation.
+- **Accuracy vs. Hardware Cost:** Evaluate whether improvements in classification accuracy justify the additional FPGA resources required as channel count increases.
 
 ## Related Works
 
