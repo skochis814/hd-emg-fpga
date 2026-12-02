@@ -1,4 +1,4 @@
-# FPGA-Based High-Channel-Count EMG Prosthetic Controller
+# FPGA-Based High-Density EMG Gesture Classification
 
 ## Overview
 This project develops an FPGA-based controller for high-channel-count
