@@ -17,11 +17,13 @@ The goal of the project is to implement this processing on an FPGA and
 produce a movement classification that could be used as a control input for
 a powered upper-limb prosthesis.
 
-## Dataset
+## Dataset and Attribution
 
-This project uses the Hyser high-density surface electromyography (HD-sEMG)
-dataset hosted by PhysioNet. The dataset contains recordings from 20
-able-bodied subjects using 256 EMG channels sampled at 2048 Hz.
+This project utilizes the [Hyser High-Density Surface Electromyogram Dataset (v1.0.0)](https://physionet.org/content/hd-semg/1.0.0/), available through PhysioNet under the [Open Data Commons Attribution License (ODC-By)](https://opendatacommons.org/licenses/by/1-0/).
+
+The trained classification coefficients and classification performance results presented in this repository were derived using this dataset.
+
+Raw EMG recordings and generated test vectors are not included in this repository to minimize repository size. Scripts for generating the required files from the original dataset are provided.
 
 ## Running the Project
 
