@@ -179,12 +179,6 @@ The trained classification coefficients and classification performance results p
 
 Raw EMG recordings and generated test vectors are not included in this repository to minimize repository size. Scripts for generating the required files from the original dataset are provided.
 
-## Running the Project
-
-The project is currently in the planning/development and does not
-yet contain a complete runnable implementation.
-
-
 ## References
 
 [1] A. Boschmann and M. Platzner, "Reducing the Limb Position Effect in Pattern Recognition Based Myoelectric Control Using a High Density Electrode Array," Biosignals and Biorobotics Conference (BRC), 2013.
