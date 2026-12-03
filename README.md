@@ -158,6 +158,19 @@ The RTL and testbench directories are organized by subsystem.
 The Python reference model supports classifier training, fixed-point
 numerical analysis, and hardware verification.
 
+## Future Work
+
+- Optimize coefficient memory organization to reduce BRAM utilization.
+- Introduce additional pipeline stages in the SSC datapath to increase
+  the maximum operating clock frequency.
+- Implement overlapping feature extraction windows to increase
+  prediction frequency.
+- Integrate real-time HD-EMG signal acquisition and validate system
+  performance on physical FPGA hardware.
+- Conduct a comprehensive power analysis and evaluate trade-offs
+  between computational parallelism, resource utilization, processing
+  latency, and power consumption.
+
 ## Dataset and Attribution
 
 This project utilizes the [Hyser High-Density Surface Electromyogram Dataset (v1.0.0)](https://physionet.org/content/hd-semg/1.0.0/), available through PhysioNet under the [Open Data Commons Attribution License (ODC-By)](https://opendatacommons.org/licenses/by/1-0/).
